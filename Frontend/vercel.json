@@ -2,19 +2,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "/"
+      "destination": "/index.html"
     }
-    // {
-    //   "source": "/projects",
-    //   "destination": "/projects"
-    // },
-    // {
-    //   "source": "/certificates",
-    //   "destination": "/certificates"
-    // },
-    // {
-    //   "source": "/help",
-    //   "destination": "/help"
-    // }
   ]
 }
