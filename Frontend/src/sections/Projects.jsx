@@ -11,6 +11,82 @@ const getProjectCover = (project) => project.images?.[0] || "/projects/algo-proj
 
 // Add/edit projects here. Keep each project's images in its own folder when possible.
 const projects = [
+      {
+        id: "Full-Stack MERN",
+        title: "1ms Shopping Full-Stack MERN E-Commerce Platform with AI Product Guide",
+        description:
+            "Developed a full-stack e-commerce web application built on the MERN stack (MongoDB, Express.js, React, Node.js) to provide a fast, uncluttered, and accessible online shopping experience for buyers while simplifying store management for small businesses.",
+        images: folderImages("1ms shopping", [
+            "1ms Shoping img 1.jpg",
+            "1ms shoping img 2.jpg",
+            "1ms shoping img 3.jpg",
+            "1ms shoping img 4.jpg",
+            "1ms shoping img 5.jpg",
+        ]),
+        stack: ["React", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "RESTful API", "AI Chatbot", "SteadFast Courier API", "Git", "GitHub"],
+        github: "https://github.com/RIR-Is-Everywhere/System_Override_Aesthetic_Website",
+    },
+     {
+        id: "System-Override-Aesthetic-Website",
+        title: "System-Override",
+        description:
+            "System Override is a futuristic, cyberpunk-inspired web design project developed under the Code_RIR brand. It features a modern UI, immersive animations, interactive elements, creative data visualizations, and a bold digital aesthetic, showcasing advanced frontend design and development skills.",
+        images: folderImages("System-Override", [
+            "System ov img 1.png",
+            "System ov img 2.png",
+            "System ov img 3.png",
+            "System ov img 4.png",
+        ]),
+        stack: ["Frontend Development", "React.js", "GSAP Animation", "Three.js", "UI/UX Design", "Responsive Design"],
+        github: "https://github.com/RIR-Is-Everywhere/System_Override_Aesthetic_Website",
+        demo: "https://system-override-aesthetic-website-r.vercel.app/",
+    },
+     {
+        id: "Floca UI Replica (Frontend Task)",
+        title: "Floca UI Replica",
+        description:
+            "Recreated a modern SaaS landing page as part of a software company’s frontend assessment, completed within a 2-day deadline. Focused on pixel-perfect design, responsive layout, and smooth UI interactions. This project demonstrates my ability to deliver high-quality frontend work under time constraints. Smooth interactive UI, Mobile-friendly layout.",
+        images: folderImages("Floca-Replica", [
+            "floca-replica-img-1.png",
+            "floca-replica-img-2.png",
+            "floca-replica-img-3.png",
+            "floca-replica-img-4.png",
+        ]),
+        stack: ["React.js", "Tailwind CSS", "Three.js", "JavaScript", "Frontend Development", "UI/UX Design"],
+        github: "https://github.com/RIR-Is-Everywhere/Floka_replica_task",
+        demo: "https://flokareplicarir.netlify.app/",
+    },
+        {
+        id: "FullStack-Ecommerce-Bazer",
+        title: "FullStack Ecommerce Bazer",
+        description:
+            "A full-stack online grocery shopping platform inspired by Chaldal, offering fresh groceries, daily essentials, easy online ordering, secure payments, and doorstep delivery through a user-friendly interface.",
+        images: folderImages("fullstack-eco-bazer", [
+            "FUll stack shoping img 1.png",
+            "FUll stack shoping img 2.png",
+            "FUll stack shoping img 3.png",
+            "FUll stack shoping img 4.png",
+            "FUll stack shoping img 5.png",
+            "FUll stack shoping img 6.png",
+        ]),
+        stack: ["React.js", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "JWT Authentication", "REST API", "Stripe/SSLCommerz Payment Gateway"],
+        github: "https://github.com/RIR-Is-Everywhere/Fulll-Stack-Ecommerce-",
+        demo: "https://github.com/RIR-Is-Everywhere",
+    },
+            {
+        id: "Full Stack Django",
+        title: "Full Stack Tweeter with Django",
+        description:
+            "A production-ready Twitter-like social platform built with Django 5.2, featuring real-time messaging, user profiles, posts/tweets, and a responsive mobile-first UI. Includes professional deployment with Docker, Nginx, Gunicorn, PostgreSQL, Redis, CI/CD via GitHub Actions, and security hardening (CSP, HSTS, rate limiting, brute-force protection).",
+        images: folderImages("FullStack Django", [
+            "Django img 1.png",
+            "Django img 2.png",
+            "Django img 3.png",
+            "Django img 4.png"
+        ]),
+        stack: ["Python", "Django 5.2", "PostgreSQL", "Redis", "HTML/CSS", "JavaScript", "Docker", "Docker Compose", "Gunicorn", "Nginx", "WhiteNoise", "GitHub Actions", "Pytest", "Sentry", "Django-Axes"],
+        github: "https://github.com/RIR-Is-Everywhere/Django-Fullstack",
+    },
     {
         id: "War-space-python-game",
         title: "War Space Game",
@@ -23,7 +99,7 @@ const projects = [
             "space-war-image-4.png",
             "space-war-image-5.png",
         ]),
-        stack: ["Python"],
+        stack: ["Python", "Pygame", "NumPy", "Custom Audio Effects"],
         github: "https://github.com/RIR-Is-Everywhere",
         demo: "https://github.com/RIR-Is-Everywhere",
     },
@@ -36,10 +112,9 @@ const projects = [
             "reaction-test-img-1.png",
             "reaction-test-img-2.png",
             "reaction-test-img-3.png",
-
-
+            
         ]),
-        stack: ["html", "css", "javascript"],
+        stack: ["React.js", "Tailwind CSS", "Node.js", "Express.js", "css", "javascript"],
         github: "https://github.com/RIR-Is-Everywhere",
         demo: "https://reaction-test-code-rir.netlify.app/",
     },
@@ -85,6 +160,15 @@ const projects = [
         stack: ["html", "css", "javascript", "Python (Backend)", "CNN model using TensorFlow"],
         github: "https://github.com/RIR-Is-Everywhere/Scan-Images",
     },
+     {
+        id: "Converter App",
+        title: "All in One Image Converter ",
+        description:
+            "Built a sleek, standalone desktop application in Python designed to streamline batch image format conversions through an intuitive, step-by-step interface.",
+        images: ["/projects/ALL in one image converter.png"],
+        stack: ["Python", "Tkinter (GUI)", "Pillow / PIL (Image Processing)", "PyInstaller (Executable Packaging)", "Windows Batch Scripting"],
+        github: "https://github.com/RIR-Is-Everywhere/All_In_One_Image_Converter",
+    },
     {
         id: "rir-chatbot",
         title: "RIR Chat Bot",
@@ -99,9 +183,9 @@ const projects = [
         id: "health-assistant",
         title: "Healthcare Assistant",
         description:
-            "AI-powered helper for symptom triage, appointment hints, and wellness insights.",
+            "Healthcare Assistant is a Python-based health assessment application that calculates BMI, evaluates health metrics, and provides personalized health tips based on user inputs and activity levels.",
         images: ["/projects/health-care-assistant-py.png"],
-        stack: ["Python", "NLP", "Flask"],
+        stack: ["Python", "Tkinter", "Pandas", "NumPy", "Health Metrics Analysis", "NLP", "Flask"],
         github: "https://github.com/RIR-Is-Everywhere",
         demo: "https://github.com/RIR-Is-Everywhere",
     },
@@ -274,6 +358,100 @@ export const Projects = () => {
                 </div>
             </div>
         </section>
+
+        {/* Welcome Marquee Strip - RIRs Domain (slides right -> left) */}
+        <div
+            className="relative overflow-hidden border-y border-white/5 bg-black/40 backdrop-blur-md"
+            aria-label="Welcome to RIRs Domain"
+            style={{
+                background: 'linear-gradient(90deg, #030507 0%, #0d1319 50%, #030507 100%)'
+            }}
+        >
+            {/* Subtle animated gradient overlay */}
+            <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                    background: 'linear-gradient(90deg, transparent 0%, rgba(0, 242, 255, 0.05) 25%, rgba(255, 0, 234, 0.05) 50%, rgba(0, 242, 255, 0.05) 75%, transparent 100%)',
+                    animation: 'marquee-shimmer 8s ease-in-out infinite'
+                }}
+            />
+            <div className="relative">
+                <div className="marquee-track py-5 px-4">
+                    {/* Duplicate set for seamless loop */}
+                    {[0, 1].map((setIndex) => (
+                        <div key={setIndex} className="flex items-center flex-shrink-0" aria-hidden={setIndex === 1}>
+                            {Array.from({ length: 4 }).map((_, i) => (
+                                <span
+                                    key={i}
+                                    className="flex items-center gap-4 px-8 py-2 text-base sm:text-lg md:text-2xl font-bold whitespace-nowrap font-serif tracking-tighter"
+                                    style={{
+                                        textShadow: '0 0 15px rgba(0, 242, 255, 0.3), 0 0 30px rgba(255, 0, 234, 0.2)',
+                                    }}
+                                >
+                                    {/* Leading decorative element */}
+                                    <span
+                                        className="flex items-center gap-1.5"
+                                        style={{
+                                            color: '#fbff00',
+                                            animation: 'pulse-glow 2s ease-in-out infinite',
+                                            animationDelay: `${i * 0.3}s`
+                                        }}
+                                    >
+                                        <span className="w-2 h-2 rounded-full bg-[#fbff00]"
+                                              style={{boxShadow: '0 0 10px #fbff00, 0 0 20px #fbff00'}} />
+                                        <span className="text-sm md:text-lg" style={{fontFamily: 'Orbitron, sans-serif'}}>⚡</span>
+                                    </span>
+
+                                    {/* Main text with themed gradient */}
+                                    <span
+                                        className="relative uppercase italic"
+                                        style={{
+                                            background: 'linear-gradient(to right, #00f2ff 0%, #00f2ff 45%, #ff00ea 55%, #ff00ea 100%)',
+                                            backgroundClip: 'text',
+                                            WebkitBackgroundClip: 'text',
+                                            WebkitTextFillColor: 'transparent',
+                                            backgroundSize: '200% 100%',
+                                            animation: 'text-gradient-shift 6s linear infinite',
+                                        }}
+                                    >
+                                        Welcome to RIRs Domain
+                                    </span>
+
+                                    {/* Trailing decorative element */}
+                                    <span
+                                        className="flex items-center gap-1.5"
+                                        style={{
+                                            color: '#ff00ea',
+                                            animation: 'pulse-glow 2s ease-in-out infinite',
+                                            animationDelay: `${i * 0.3 + 0.5}s`
+                                        }}
+                                    >
+                                        <span className="text-sm md:text-lg" style={{fontFamily: 'Orbitron, sans-serif'}}>★</span>
+                                        <span className="w-2 h-2 rounded-full bg-[#ff00ea]"
+                                              style={{boxShadow: '0 0 10px #ff00ea, 0 0 20px #ff00ea'}} />
+                                    </span>
+
+                                    {/* Separator between repetitions */}
+                                    <span className="mx-4 text-white/20 font-serif" style={{fontSize: '1.2em'}}>//</span>
+                                </span>
+                            ))}
+                        </div>
+                    ))}
+                </div>
+            </div>
+            <div className="absolute inset-0 marquee-fade-edge pointer-events-none" />
+
+            {/* Bottom accent line - Triple color gradient */}
+            <div className="absolute bottom-0 left-0 right-0 h-[1px] pointer-events-none opacity-50"
+                 style={{
+                     background: 'linear-gradient(90deg, transparent 0%, #00f2ff 25%, #ff00ea 50%, #fbff00 75%, transparent 100%)',
+                     backgroundSize: '200% 100%',
+                     animation: 'accent-slide 4s linear infinite'
+                 }}
+            />
+        </div>
+
+        
         {activeProject && (
             <div
                 className="fixed inset-0 z-[100] bg-background/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-8"

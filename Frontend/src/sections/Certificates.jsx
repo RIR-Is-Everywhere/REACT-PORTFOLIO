@@ -6,6 +6,12 @@ import { HomeButton } from "@/layout/HomeButton";
 
 const certificates = [
     {
+        name: "Software Testing & Quality Assurance (Industrial Internship)",
+        title: "QA Harbor Limited",
+        year: "2026",
+        image: "/load-images/QAH certificate.png",
+    },
+    {
         name: "Machine Learning Specialization",
         title: "Coursera - Stanford Online",
         year: "2025",
@@ -17,12 +23,19 @@ const certificates = [
         year: "2024",
         image: "/load-images/full-stack-devloper-course.png",
     },
+     {
+        name: " ML Thesis Final Defense",
+        title: "Experiences Final Defense",
+        year: "2025 - 2026",
+        images: ["/load-images/Thesis img 1.jpeg", "/load-images/Thesis Image 2.jpeg", "/load-images/Thesis img 2.png" ],
+    },
     {
         name: "Green University of Bangladesh",
         title: "Experiences Random Pictures",
         year: "2022 - 2026",
         images: ["/load-images/gub-img-1.jpg", "/load-images/gub-img-2.jpg", "/load-images/gub-img-6.jpg"],
     },
+     
     {
         name: "More Certificates Coming Soon",
         title: "AWS Training",

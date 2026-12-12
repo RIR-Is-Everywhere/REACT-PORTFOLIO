@@ -116,7 +116,7 @@ export const About = () => {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             {/* Edit these numbers/stats to match your profile. */}
                             <div className="glass rounded-xl p-4 sm:p-5">
-                                <div className="text-2xl sm:text-3xl font-bold text-primary">10+</div>
+                                <div className="text-2xl sm:text-3xl font-bold text-primary">17+</div>
                                 <div className="text-sm text-muted-foreground">Projects </div>
                             </div>
                             <div className="glass rounded-xl p-4 sm:p-5">
@@ -124,8 +124,8 @@ export const About = () => {
                                 <div className="text-sm text-muted-foreground">Research &amp; Thesis</div>
                             </div>
                             <div className="glass rounded-xl p-4 sm:p-5">
-                                <div className="text-2xl sm:text-3xl font-bold text-primary">6+</div>
-                                <div className="text-sm text-muted-foreground">Months Experience</div>
+                                <div className="text-2xl sm:text-3xl font-bold text-primary">1+</div>
+                                <div className="text-sm text-muted-foreground">Years Experience</div>
                             </div>
                             <div className="glass rounded-xl p-4 sm:p-5">
                                 <div className="text-2xl sm:text-3xl font-bold text-primary">24/7</div>

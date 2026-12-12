@@ -87,8 +87,8 @@
     inset: 0;
     pointer-events: none;
     background:
-      linear-gradient(to right, color-mix(in srgb, var(--color-primary) 8%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--color-primary) 8%, transparent) 1px, transparent 1px);
+      linear-gradient(to right, color-mix(in srgb, var(--color-primary) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-primary) 6%, transparent) 1px, transparent 1px);
     background-size: 54px 54px;
     mask-image: radial-gradient(circle at center, black 34%, transparent 85%);
     opacity: 0.28;
@@ -132,7 +132,7 @@
     background:
       linear-gradient(165deg, color-mix(in srgb, var(--color-surface) 86%, transparent), color-mix(in srgb, var(--color-card) 95%, transparent));
     backdrop-filter: blur(24px);
-    border: 1px solid color-mix(in srgb, var(--color-border)60%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
   }
   .glow-text {
     text-shadow:
@@ -182,7 +182,7 @@
     box-shadow:
       0 0 0 1px color-mix(in srgb, var(--color-primary) 58%, transparent),
       0 26px 64px color-mix(in srgb, var(--color-primary) 34%, transparent),
-      0 0 34px color-mix(in srgb, var(--color-primary) 24%, transparent);
+      0 0 40px color-mix(in srgb, var(--color-highlight) 24%, transparent);
     animation: hover-bob 1.8s ease-in-out infinite;
   }
 
@@ -382,6 +382,38 @@
     }
   }
 
+  @keyframes marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Sliding right -> left (text enters from the right, exits left). */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 0;
+    animation: marquee-scroll 26s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  .marquee-fade-edge {
+    background: linear-gradient(
+      to right,
+      var(--color-background) 0%,
+      transparent 7%,
+      transparent 93%,
+      var(--color-background) 100%
+    );
+  }
+
   @keyframes animated-border {
     0% {
       stroke-dashoffset: 400;
@@ -437,6 +469,56 @@
       transform: translate3d(0, 4%, 0) scale(1.06);
     }
   }
+
+  /* Marquee Animations */
+  @keyframes marquee-shimmer {
+    0%, 100% { opacity: 0.3; transform: translateX(-100%); }
+    50% { opacity: 0.6; transform: translateX(100%); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+
+  @keyframes text-gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes accent-slide {
+    0% { transform: translateX(-100%); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateX(100%); opacity: 0; }
+  }
+
+  @keyframes float-up {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, 0) scale(0.5);
+      filter: blur(10px);
+    }
+    15% {
+      opacity: 1;
+      transform: translate(-50%, -40px) scale(1);
+      filter: blur(0);
+    }
+    80% {
+      opacity: 1;
+      transform: translate(-50%, -60px) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -100px) scale(0.9);
+      filter: blur(5px);
+    }
+  }
+
+  .animate-float-up {
+    animation: float-up 2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
 
   .group:hover .animated-border-path{
     animation: animated-border 1.5s linear infinite;

@@ -7,25 +7,42 @@ import { CertificatesPage } from "@/sections/Certificates";
 import { Contact } from "@/sections/Contact";
 import { HelpForCoderPage } from "@/sections/HelpForCoder";
 import { Footer } from "@/layout/Footer";
+import { FloatingUI } from "@/components/FloatingUI";
 
 function App() {
   const currentPath = window.location.pathname;
 
   if (currentPath === "/certificates") {
-    return <CertificatesPage />;
+    return (
+      <>
+        <FloatingUI />
+        <CertificatesPage />
+      </>
+    );
   }
 
   if (currentPath === "/help") {
-    return <HelpForCoderPage />;
+    return (
+      <>
+        <FloatingUI />
+        <HelpForCoderPage />
+      </>
+    );
   }
 
   if (currentPath === "/projects") {
-    return <ProjectsPage />;
+    return (
+      <>
+        <FloatingUI />
+        <ProjectsPage />
+      </>
+    );
   }
 
   return (
     <div className="min-h-screen overflow-x-hidden">
       <Navbar />
+      <FloatingUI />
       <main>
         <Hero />
         <About />

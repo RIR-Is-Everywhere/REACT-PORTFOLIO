@@ -32,23 +32,23 @@ const experience = [
         company: "QA-Harbor",
         period: "2026",
         details: [
-            "Manual Testing.",
-            "Test Case Design",
-            "Bug Reporting",
-            "UI/UX Testing",
-            "Basic Automation using Selenium & Python",
+            "End-to-End Exploratory, Functional & Regression Testing",
+            "Comprehensive Test Strategy, Planning & Risk-Based Test Case Design",
+            "Root Cause Analysis, Defect Triage & Bug Lifecycle Management",
+            "Cross-Browser UI/UX Validation & WCAG Accessibility Compliance",
+            "Scalable Test Automation Framework Development (Selenium, Python & Pytest)"
         ],
     },
     {
-        role: "Student Dropout Prediction using Machine Learning",
+        role: "Data-Driven Student Behavior Modeling and Dropout Prediction Using Advanced ML Techniques",
         company: "University Research Group",
-        period: "2025 - ongoing ",
+        period: "2025 - 2026",
         details: [
-            "Analyzing academic and demographic data to identify students at risk of dropout.",
-            "Developing predictive models using Python and machine learning algorithms.",
-            "Detecting patterns and risk factors that contribute to student dropout.",
-            "Supporting early intervention strategies to improve student retention.",
-            "Evaluating model performance using metrics like accuracy, precision, recall, and F1-score.",
+            "Analyzing longitudinal academic and demographic data (60,924 UPV records) to identify students at risk of dropout while preventing temporal data leakage.",
+            "Developing a Customized Gated-MLP deep learning model in PyTorch and Python with a learnable feature-gating layer to handle sparse tabular data and class imbalance.",
+            "Detecting key attrition patterns and risk factors—such as enrollment status and pending credits—using SHAP explainability analysis.",
+            "Supporting early intervention strategies by deploying an interactive Gradio risk-assessment interface and reducing false-positive advisor alerts by 265 students.",
+            "Evaluating model performance on unseen future-year data using accuracy (97.62%), dropout precision (89.19%), F1-score (82.52%), AUC-ROC (0.9229), and McNemar's statistical test."
         ],
     },
 ];
