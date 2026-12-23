@@ -157,8 +157,8 @@ export const Hero = () => {
                             </div>
                             {/* stats badge */}
                             <div className="absolute -top-4 -left-1 sm:-left-3 glass rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 animate-float animate-delay-500">
-                                <div className="text-xl sm:text-2xl font-bold text-primary">6+</div>
-                                <div className="text-xs text-muted-foreground">Month Exp.</div>
+                                <div className="text-xl sm:text-2xl font-bold text-primary">1+</div>
+                                <div className="text-xs text-muted-foreground">Years Exp.</div>
                             </div>
                         </div>
                     </div>

@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, ExternalLink, Github, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, ExternalLink, Github, Minus, Plus, X } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Footer } from "@/layout/Footer";
 import { HomeButton } from "@/layout/HomeButton";
@@ -11,6 +11,25 @@ const getProjectCover = (project) => project.images?.[0] || "/projects/algo-proj
 
 // Add/edit projects here. Keep each project's images in its own folder when possible.
 const projects = [
+          {
+        id: "Code_RIR SaaS (VaultGuard)",
+        title: "Code_RIR SaaS (VaultGuard)Full-Stack MERN",
+        description:
+            "Code_RIR SaaS (VaultGuard) is a production-deployed, multi-tenant Software-as-a-Service (SaaS) security platform and Developer API Gateway engineered with React, TypeScript, Node.js, Express, and MongoDB. Built with a defense-in-depth architecture inspired by the OWASP Top 10, it features SHA-256 hashed 6-digit Email OTP verification via Brevo HTTPS API, pre-registration disposable email & DNS MX record blocking, Argon2id password hashing, HttpOnly JWT sessions with CSRF protection, a Super Admin Control Center, self-destructing AES-256-GCM one-time secrets, and four live developer API microservices with 24/7 automated uptime monitoring.",
+        images: folderImages("Code-RIR-SaaS", [
+            "saas img 1.png",
+            "saas img 2.png",
+            "saas img 3.png",
+            "saas img 4.png",
+            "saas img 5.png",
+            "saas img 6.png",
+        ]),
+        stack: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "RESTful API", "Argon2id", "AES-256-GCM", "JWT Auth", "Brevo Email API", "Git", "GitHub"],
+        github: "https://github.com/RIR-Is-Everywhere/Secure-Saas-Platform",
+        demo: "https://code-rir-saas-platform.vercel.app/",
+
+    },   
+
       {
         id: "Full-Stack MERN",
         title: "1ms Shopping Full-Stack MERN E-Commerce Platform with AI Product Guide",
@@ -224,18 +243,36 @@ const projects = [
 export const Projects = () => {
     const [activeProject, setActiveProject] = useState(null);
     const [activeImageIndex, setActiveImageIndex] = useState(0);
+    const [zoomScale, setZoomScale] = useState(1);
+    const [isDragging, setIsDragging] = useState(false);
+    const dragRef = useRef(null);
+    const [panOffset, setPanOffset] = useState({ x: 0, y: 0 });
     const featuredProjects = projects.slice(0, 3);
     const activeGallery = activeProject?.images || [];
     const galleryLength = activeGallery.length;
 
+    const zoomIn = () => {
+        setZoomScale((prev) => Math.min(prev + 0.5, 4));
+    };
+
+    const zoomOut = () => {
+        setZoomScale((prev) => Math.max(prev - 0.5, 1));
+    };
+
+    const resetZoom = () => {
+        setZoomScale(1);
+    };
+
     const showPrevImage = () => {
         if (galleryLength < 2) return;
         setActiveImageIndex((prev) => (prev - 1 + galleryLength) % galleryLength);
+        resetZoom();
     };
 
     const showNextImage = () => {
         if (galleryLength < 2) return;
         setActiveImageIndex((prev) => (prev + 1) % galleryLength);
+        resetZoom(); // Reset zoom when switching images
     };
 
     useEffect(() => {
@@ -454,55 +491,117 @@ export const Projects = () => {
         
         {activeProject && (
             <div
-                className="fixed inset-0 z-[100] bg-background/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-8"
+                className="fixed inset-0 z-[100] bg-background/90 backdrop-blur-sm flex items-center justify-center p-2"
                 onClick={() => setActiveProject(null)}
+                role="dialog"
+                aria-modal="true"
+                aria-label={activeProject.title}
             >
                 <div
-                    className="relative glass-strong rounded-2xl overflow-hidden max-w-5xl w-full"
+                    className="relative glass-strong rounded-2xl overflow-hidden max-w-7xl max-h-[95vh] w-full h-[90vh] flex flex-col"
                     onClick={(event) => event.stopPropagation()}
                 >
                     <button
                         type="button"
-                        className="absolute top-3 right-3 z-10 p-2 rounded-full glass hover-float"
+                        className="absolute top-2 right-2 z-10 p-2 rounded-full glass hover-float"
                         onClick={() => setActiveProject(null)}
                         aria-label="Close image popout"
                     >
-                        <X className="w-5 h-5" />
+                        <X className="w-6 h-6" />
                     </button>
-                    <img
-                        src={activeGallery[activeImageIndex]}
-                        alt={activeProject.title}
-                        className="w-full max-h-[80vh] object-contain bg-black/20"
-                    />
+                    <div
+                        className="relative flex-1 bg-black/30 flex items-center justify-center overflow-visible cursor-grab active:cursor-grabbing select-none"
+                        onWheel={(e) => {
+                            e.preventDefault();
+                            const delta = -Math.sign(e.deltaY);
+                            setZoomScale((prev) => Math.min(Math.max(prev + delta * 0.1, 1), 4));
+                        }}
+                        onMouseDown={(e) => {
+                            e.preventDefault();
+                            setIsDragging(true);
+                            dragRef.current = { startX: e.clientX, startY: e.clientY, originX: panOffset.x, originY: panOffset.y };
+                        }}
+                        onMouseUp={() => setIsDragging(false)}
+                        onMouseLeave={() => setIsDragging(false)}
+                        onMouseMove={(e) => {
+                            if (!isDragging) return;
+                            setPanOffset({
+                                x: dragRef.current.originX + (e.clientX - dragRef.current.startX),
+                                y: dragRef.current.originY + (e.clientY - dragRef.current.startY),
+                            });
+                        }}
+                    >
+                        <img
+                            src={activeGallery[activeImageIndex]}
+                            alt={activeProject.title}
+                            className={`w-full h-full object-contain p-2 ${isDragging ? '' : 'transition-transform'}`}
+                            style={{ transform: `scale(${zoomScale}) translate(${panOffset.x}px, ${panOffset.y}px)`, transformOrigin: 'center' }}
+                        />
+                    </div>
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                zoomOut();
+                            }}
+                            className="p-2 rounded-full glass hover-float"
+                            aria-label="Zoom out"
+                        >
+                            <Minus className="w-4 h-4" />
+                        </button>
+                        <button
+                            type="button"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                resetZoom();
+                            }}
+                            className="px-3 py-1 text-xs rounded-full glass hover-float"
+                            aria-label="Reset zoom"
+                        >
+                            Reset
+                        </button>
+                        <button
+                            type="button"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                zoomIn();
+                            }}
+                            className="p-2 rounded-full glass hover-float"
+                            aria-label="Zoom in"
+                        >
+                            <Plus className="w-4 h-4" />
+                        </button>
+                    </div>
                     {activeGallery.length > 1 && (
                         <>
                             <button
                                 type="button"
                                 onClick={showPrevImage}
-                                className="absolute left-3 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full glass hover-float"
+                                className="absolute left-2 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full glass hover-float"
                                 aria-label={`Show previous image of ${activeProject.title}`}
                             >
-                                <ChevronLeft className="w-5 h-5" />
+                                <ChevronLeft className="w-6 h-6" />
                             </button>
                             <button
                                 type="button"
                                 onClick={showNextImage}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full glass hover-float"
+                                className="absolute right-2 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full glass hover-float"
                                 aria-label={`Show next image of ${activeProject.title}`}
                             >
-                                <ChevronRight className="w-5 h-5" />
+                                <ChevronRight className="w-6 h-6" />
                             </button>
                         </>
                     )}
                     {activeGallery.length > 1 ? (
-                        <div className="p-4 border-t border-border/60">
-                            <div className="flex flex-wrap gap-3">
+                        <div className="p-2 border-t border-border/60 bg-background/40 backdrop-blur-sm">
+                            <div className="flex flex-wrap gap-2 overflow-x-auto pb-2 no-scrollbar">
                                 {activeGallery.map((image, index) => (
                                     <button
                                         type="button"
                                         key={image + index}
                                         onClick={() => setActiveImageIndex(index)}
-                                        className={`rounded-lg overflow-hidden border-2 transition-all ${
+                                        className={`rounded-lg overflow-hidden border-2 transition-all shrink-0 ${
                                             activeImageIndex === index
                                                 ? "border-primary"
                                                 : "border-border hover:border-primary/60"
@@ -512,30 +611,20 @@ export const Projects = () => {
                                         <img
                                             src={image}
                                             alt={`${activeProject.title} preview ${index + 1}`}
-                                            className="w-20 h-14 object-cover"
+                                            className="w-24 h-16 object-cover"
                                         />
                                     </button>
                                 ))}
                             </div>
                         </div>
                     ) : (
-                        <div className="p-4 border-t border-border/60">
+                        <div className="p-4 border-t border-border/60 bg-background/40 backdrop-blur-sm">
                             <p className="text-sm text-muted-foreground">
                                 More project images coming soon. Add them in <code>images: []</code>.
                             </p>
-                            <div className="mt-3 flex flex-wrap gap-3">
-                                {[1, 2, 3].map((slot) => (
-                                    <div
-                                        key={slot}
-                                        className="w-20 h-14 rounded-lg border border-dashed border-border bg-surface/60 flex items-center justify-center text-[10px] text-muted-foreground"
-                                    >
-                                        Empty
-                                    </div>
-                                ))}
-                            </div>
                         </div>
                     )}
-                    <div className="p-4 sm:p-6 border-t border-border/60">
+                    <div className="p-4 border-t border-border/60 bg-background/40 backdrop-blur-sm">
                         <h3 className="text-lg sm:text-xl font-semibold">{activeProject.title}</h3>
                         <p className="text-sm text-muted-foreground mt-1">{activeProject.description}</p>
                     </div>
@@ -549,17 +638,35 @@ export const Projects = () => {
 export const ProjectsPage = () => {
     const [activeProject, setActiveProject] = useState(null);
     const [activeImageIndex, setActiveImageIndex] = useState(0);
+    const [zoomScale, setZoomScale] = useState(1);
+    const [isDragging, setIsDragging] = useState(false);
+    const dragRef = useRef(null);
+    const [panOffset, setPanOffset] = useState({ x: 0, y: 0 });
     const activeGallery = activeProject?.images || [];
     const galleryLength = activeGallery.length;
+
+    const zoomIn = () => {
+        setZoomScale((prev) => Math.min(prev + 0.5, 4));
+    };
+
+    const zoomOut = () => {
+        setZoomScale((prev) => Math.max(prev - 0.5, 1));
+    };
+
+    const resetZoom = () => {
+        setZoomScale(1);
+    };
 
     const showPrevImage = () => {
         if (galleryLength < 2) return;
         setActiveImageIndex((prev) => (prev - 1 + galleryLength) % galleryLength);
+        resetZoom();
     };
 
     const showNextImage = () => {
         if (galleryLength < 2) return;
         setActiveImageIndex((prev) => (prev + 1) % galleryLength);
+        resetZoom(); // Reset zoom when switching images
     };
 
     useEffect(() => {
@@ -664,55 +771,118 @@ export const ProjectsPage = () => {
             </section>
             {activeProject && (
                 <div
-                    className="fixed inset-0 z-[100] bg-background/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+                    className="fixed inset-0 z-[100] bg-background/90 backdrop-blur-sm flex items-center justify-center p-2"
                     onClick={() => setActiveProject(null)}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={activeProject.title}
                 >
                     <div
-                        className="relative glass-strong rounded-2xl overflow-hidden max-w-5xl w-full"
+                        className="relative glass-strong rounded-2xl overflow-hidden max-w-7xl max-h-[95vh] w-full h-[90vh] flex flex-col"
                         onClick={(event) => event.stopPropagation()}
                     >
                         <button
                             type="button"
-                            className="absolute top-3 right-3 z-10 p-2 rounded-full glass hover-float"
+                            className="absolute top-2 right-2 z-10 p-2 rounded-full glass hover-float"
                             onClick={() => setActiveProject(null)}
                             aria-label="Close image popout"
                         >
-                            <X className="w-5 h-5" />
+                            <X className="w-6 h-6" />
                         </button>
-                        <img
-                            src={activeGallery[activeImageIndex]}
-                            alt={activeProject.title}
-                            className="w-full max-h-[80vh] object-contain bg-black/20"
-                        />
+                        <div
+                            className="relative flex-1 bg-black/30 flex items-center justify-center overflow-visible cursor-grab active:cursor-grabbing select-none"
+                            onWheel={(e) => {
+                                e.preventDefault();
+                                const delta = -Math.sign(e.deltaY);
+                                setZoomScale((prev) => Math.min(Math.max(prev + delta * 0.1, 1), 4));
+                            }}
+                            onMouseDown={(e) => {
+                                e.preventDefault();
+                                setIsDragging(true);
+                                dragRef.current = { startX: e.clientX, startY: e.clientY, originX: panOffset.x, originY: panOffset.y };
+                            }}
+                            onMouseUp={() => setIsDragging(false)}
+                            onMouseLeave={() => setIsDragging(false)}
+                            onMouseMove={(e) => {
+                                if (!isDragging) return;
+                                setPanOffset({
+                                    x: dragRef.current.originX + (e.clientX - dragRef.current.startX),
+                                    y: dragRef.current.originY + (e.clientY - dragRef.current.startY),
+                                });
+                            }}
+                        >
+                            <img
+                                src={activeGallery[activeImageIndex]}
+                                alt={activeProject.title}
+                                className={`w-full h-full object-contain p-2 ${isDragging ? '' : 'transition-transform'}`}
+                                style={{ transform: `scale(${zoomScale}) translate(${panOffset.x}px, ${panOffset.y}px)`, transformOrigin: 'center' }}
+                            />
+                        </div>
+                        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
+                            <button
+                                type="button"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    zoomOut();
+                                }}
+                                className="p-2 rounded-full glass hover-float"
+                                aria-label="Zoom out"
+                            >
+                                <Minus className="w-4 h-4" />
+                            </button>
+                            <button
+                                type="button"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    resetZoom();
+                                }}
+                                className="px-3 py-1 text-xs rounded-full glass hover-float"
+                                aria-label="Reset zoom"
+                                title={`${zoomScale}x`}
+                            >
+                                Reset
+                            </button>
+                            <button
+                                type="button"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    zoomIn();
+                                }}
+                                className="p-2 rounded-full glass hover-float"
+                                aria-label="Zoom in"
+                            >
+                                <Plus className="w-4 h-4" />
+                            </button>
+                        </div>
                         {activeGallery.length > 1 && (
                             <>
                                 <button
                                     type="button"
                                     onClick={showPrevImage}
-                                    className="absolute left-3 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full glass hover-float"
+                                    className="absolute left-2 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full glass hover-float"
                                     aria-label={`Show previous image of ${activeProject.title}`}
                                 >
-                                    <ChevronLeft className="w-5 h-5" />
+                                    <ChevronLeft className="w-6 h-6" />
                                 </button>
                                 <button
                                     type="button"
                                     onClick={showNextImage}
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full glass hover-float"
+                                    className="absolute right-2 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full glass hover-float"
                                     aria-label={`Show next image of ${activeProject.title}`}
                                 >
-                                    <ChevronRight className="w-5 h-5" />
+                                    <ChevronRight className="w-6 h-6" />
                                 </button>
                             </>
                         )}
                         {activeGallery.length > 1 ? (
-                            <div className="p-4 border-t border-border/60">
-                                <div className="flex flex-wrap gap-3">
+                            <div className="p-2 border-t border-border/60 bg-background/40 backdrop-blur-sm">
+                                <div className="flex flex-wrap gap-2 overflow-x-auto pb-2 no-scrollbar">
                                     {activeGallery.map((image, index) => (
                                         <button
                                             type="button"
                                             key={image + index}
                                             onClick={() => setActiveImageIndex(index)}
-                                            className={`rounded-lg overflow-hidden border-2 transition-all ${
+                                            className={`rounded-lg overflow-hidden border-2 transition-all shrink-0 ${
                                                 activeImageIndex === index
                                                     ? "border-primary"
                                                     : "border-border hover:border-primary/60"
@@ -722,30 +892,20 @@ export const ProjectsPage = () => {
                                             <img
                                                 src={image}
                                                 alt={`${activeProject.title} preview ${index + 1}`}
-                                                className="w-20 h-14 object-cover"
+                                                className="w-24 h-16 object-cover"
                                             />
                                         </button>
                                     ))}
                                 </div>
                             </div>
                         ) : (
-                            <div className="p-4 border-t border-border/60">
+                            <div className="p-4 border-t border-border/60 bg-background/40 backdrop-blur-sm">
                                 <p className="text-sm text-muted-foreground">
                                     More project images coming soon. Add them in <code>images: []</code>.
                                 </p>
-                                <div className="mt-3 flex flex-wrap gap-3">
-                                    {[1, 2, 3].map((slot) => (
-                                        <div
-                                            key={slot}
-                                            className="w-20 h-14 rounded-lg border border-dashed border-border bg-surface/60 flex items-center justify-center text-[10px] text-muted-foreground"
-                                        >
-                                            Empty
-                                        </div>
-                                    ))}
-                                </div>
                             </div>
                         )}
-                        <div className="p-4 sm:p-6 border-t border-border/60">
+                        <div className="p-4 border-t border-border/60 bg-background/40 backdrop-blur-sm">
                             <h3 className="text-lg sm:text-xl font-semibold">{activeProject.title}</h3>
                             <p className="text-sm text-muted-foreground mt-1">{activeProject.description}</p>
                         </div>
