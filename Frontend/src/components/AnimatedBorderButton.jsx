@@ -23,7 +23,7 @@ export const AnimatedBorderButton = ({
                         <svg
                         className="absolute left-0 top-0 w-full h-full pointer-events-none download-cv-svg"
                         viewBox="0 0 200 60"
-                        preserveAspectRatio="None"
+                        preserveAspectRatio="none"
                         style={{overflow: "visible"}}
                         >
                         <path
