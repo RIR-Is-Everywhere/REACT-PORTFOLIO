@@ -114,7 +114,7 @@ export const Hero = () => {
                                     Contact Me <ArrowRight className="w-5 h-5" />
                                 </Button>
                             </a>
-                            <AnimatedBorderButton href="/cv-robyetul-islam.pdf" />
+                            <AnimatedBorderButton href="/Robyetul_Islam_Full_Stack_Software_Engineer.pdf" />
                         </div>
                         {/* Social Links */}
                         {/* Update these links with your real social URLs. */}
